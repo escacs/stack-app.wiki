@@ -1,35 +1,38 @@
-One table per screen. The app has no global shortcuts beyond these.
+Press **`?`** anywhere (outside text inputs) to view the **Keyboard shortcuts** sheet, or **`⌘K` / `Ctrl+K`** to open the **Command palette**.
 
-## Who
+## Global
 
-| Key | Does |
-|---|---|
-| `↑` `↓` or `j` `k` | move the cursor |
-| `Enter` | pick the row under the cursor |
-| `1`–`9` | pick that row at once |
+| Shortcut | Action |
+| --- | --- |
+| `⌘K` / `Ctrl+K` | Open or close Command palette *(customizable)* |
+| `⌘\` / `Ctrl+\` | Toggle details pane *(customizable; `⌘S` / `Ctrl+S` outside inputs also works by default)* |
+| `/` | Focus catalog search *(customizable)* |
+| `r` | Refresh active view *(customizable)* |
+| `⌘1`–`⌘4` / `Ctrl+1`–`4` | Switch between **Project**, **Browse**, **Marketplaces**, and **Repo** |
+| `⌘,` / `Ctrl+,` | Open **Settings** |
+| `⌘O` / `Ctrl+O` | Switch project… |
+| `⌘⇧O` / `Ctrl+Shift+O` | Switch worker… |
+| `⌘Enter` / `Ctrl+Enter` | Import selected entry (Browse) or Publish/Create PR (Repo › Changes) |
+| `⌘D` / `Ctrl+D` | Preview import plan (Browse) |
+| `⌘⇧Enter` / `Ctrl+Shift+Enter` | Send entry to T3 thread (Browse) |
+| `⌘⇧U` / `Ctrl+Shift+U` | Update all imports (Project) |
+| `⌘⇧S` / `Ctrl+Shift+S` | Restore missing files (Project) |
+| `?` | Show Keyboard shortcuts sheet |
 
-## Project
+Rebind **Command palette**, **Toggle details pane**, **Focus catalog search**, and **Refresh view** anytime under **Settings › Shortcuts**.
 
-Same keys as who for `recent` rows: `↑` `↓` or `j` `k` to move, `Enter` to open, `1`–`9` to open at once.
+## In Browse
 
-| Key | Does |
-|---|---|
-| `Escape` | back to who |
+| Key | Action |
+| --- | --- |
+| `↑` `↓` or `j` `k` | Move cursor and follow in details pane |
+| `Shift+↑/↓` | Extend multi-selection |
+| `Ctrl+↑/↓` | Move cursor without changing selection |
+| `Space` | Toggle cursor row in selection |
+| `a` or `Ctrl+A` / `⌘A` | Select all not-imported rows in view |
+| `Enter` or `o` | Open highlighted entry or drill into folder |
+| `i` | Open Import plan for highlighted entry or selection |
+| `Backspace` or `Alt+←` | Go up one folder level |
+| `Escape` | Close plan / details pane, clear selection, clear search, or go up a level |
 
-## Browse
-
-| Key | Does |
-|---|---|
-| `↑` `↓` | move the cursor over rows: home rows, list rows, file tree |
-| `Enter` | open the cursor row. With a search and no cursor, open the first result |
-| `Escape` | clear the search. Otherwise go up one level: file → entry → kind → home |
-| `Space` | scroll down about 80% of a page, when the search box is empty |
-| letter or digit | focus the search box and type into it |
-
-Clicking a row or link does the same as moving to it and pressing `Enter`. `j` and `k` are not bound in browse.
-
-## Installed
-
-Installed is click-only: no keys are bound there. Every action (`update`, `update all`, `remove`, `sync`, `init stack.toml`, `adopt…`, preset `apply`, `change`, `auto`) is a button.
-
-See also: [[First Run]], [[Browse]], [[Installed]].
+See also: [[Browse]], [[Settings and Storage]].

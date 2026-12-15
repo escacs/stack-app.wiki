@@ -1,44 +1,39 @@
-The CLI source repo (escacs/stack) is private; these pages describe the stack CLI used by the app.
+`@escacs/stack-cli` is a standalone, zero-dependency Node.js (`>=22`) CLI for managing reusable skills, components, styles, templates, presets, external marketplaces, and T3 Code worktrees.
 
-The escacs stack is the shared library for every escacs project: agent skills, styles, systems, components, imported libraries, assets, templates and worker profiles. It is built to be read by agents. Everything is plain files with a generated index they can search.
+Full README: [packages/cli/README.md](https://github.com/escacs/stack-app/blob/main/packages/cli/README.md)
 
-The stack is a library, not a framework: parts are **imported into a project when it needs them**. Nothing is active by default. Only two helpers are installed per user (the `escacs-stack` skill and `create-agents-md`). Everything else is imported per project.
-
-The CLI is one file, `tools/stack/cli.mjs`, plus modules in the same folder. It has no dependencies. `package.json` sets `engines.node` to `>= 22`.
-
-## Run it
-
-From a clone of the stack:
+## Installation
 
 ```sh
-node tools/stack/cli.mjs help
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/escacs/stack-app/main/install.sh | sh
+
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/escacs/stack-app/main/install.ps1 | iex
+
+# npm / npx
+npm install -g @escacs/stack-cli
+npx @escacs/stack-cli@0 list
 ```
 
-Or put the clone's `bin/` on `PATH` and use `stack`. `bin/stack` is a small shell wrapper that runs the same file with `node`, following symlinks, so it works from any directory:
+If another `stack` binary (such as Haskell Stack) is already on `PATH`, use `stack-cli` — every command is identical.
 
-```sh
-export PATH="/path/to/stack/bin:$PATH"
-stack --version
-```
+## Stack repository resolution
 
-`package.json` also defines npm scripts: `npm run stack`, `npm run catalog`, `npm run check` and `npm run web` (which runs `stack serve`). The examples in this wiki use `stack`.
+1. `--stack <path>`
+2. `STACK_DIR`
+3. `ESCACS_STACK`
+4. `stackPath` in `~/.config/stack/config.json` (or `$XDG_CONFIG_HOME/stack/config.json`)
+5. `~/stack`
+6. `~/escacs/stack`
 
-Flag reference: `stack help <command>`. The `--json` shapes: `stack help json`.
+If `<stack>/tools/stack/cli.mjs` is present, catalog and project commands automatically delegate to it; otherwise `@escacs/stack-cli` runs natively on any standard stack repository.
 
 ## Pages
 
-- [[CLI Quick Tour]] — five commands
-- [[CLI Output Modes]] — human / plain / json, colour, exit codes
-- [[CLI Discover]] — list, search, show, path
-- [[CLI Importing]] — init, import, status, update, remove, sync, gitignore, stack.toml
-- [[CLI Presets]] — named import plans
-- [[CLI Remote Libraries]] — remote component libraries, caches, offline
-- [[CLI Errors and Hints]] — error table, did-you-mean
-- [[CLI Environment and Flags]] — env vars and flags tables
-- [[CLI Recipes]] — preset setup, update, fresh clone, scripting
-- [[CLI Maintainer Commands]] — serve, catalog, check, link-skills
-- [[CLI Known Issues]] — reproduced bugs, recorded faithfully
-
-Full CLI guide in the repo: https://github.com/escacs/stack/blob/main/docs/cli.md (private repo). Output blocks below are copied from real runs, with long lines and repeated rows cut and marked `...`.
-
-See also: [[CLI Quick Tour]], [[CLI Output Modes]], [[CLI Discover]].
+- [[CLI Quick Tour]] — Create/connect a stack repo, browse, import, marketplaces, T3 Code, and skills
+- [[CLI Importing]] — `init`, `import`, `status`, `update`, `remove`, `sync`, `restore`, `stack.toml`
+- [[CLI Presets]] — Named bundles of entries
+- [[CLI Output Modes]] — `--json` contract, `--color`, sanitization, and exit codes
+- [[CLI Environment and Flags]] — Global options and environment variables
+- [[CLI Recipes]] — Team curation, CI scripting, and multi-harness workflows

@@ -1,28 +1,26 @@
-## App
+## App (v0.4.1)
 
 - [[Home]]
 - [[Install]]
 - [[First Run]]
+- [[Project]]
 - [[Browse]]
-- [[Installed]]
+- [[Marketplaces]]
+- [[Repo]]
+- [[Remote Hosts and T3 Code]]
 - [[Keyboard Shortcuts]]
 - [[Settings and Storage]]
 - [[Updates and Releases]]
+- [[Portability]]
 - [[Troubleshooting]]
 - [[Development]]
-- [[Portability]]
 
-## CLI
+## CLI (`@escacs/stack-cli`)
 
 - [[CLI Overview]]
 - [[CLI Quick Tour]]
-- [[CLI Output Modes]]
-- [[CLI Discover]]
 - [[CLI Importing]]
 - [[CLI Presets]]
-- [[CLI Remote Libraries]]
-- [[CLI Errors and Hints]]
+- [[CLI Output Modes]]
 - [[CLI Environment and Flags]]
 - [[CLI Recipes]]
-- [[CLI Maintainer Commands]]
-- [[CLI Known Issues]]

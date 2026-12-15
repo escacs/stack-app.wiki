@@ -1,30 +1,44 @@
-Stack is the desktop client for the escacs/stack library: a Tauri 2 app with a SolidJS renderer. Pitch black, mono, minimal.
+# Stack
 
-It lists the entries the stack holds, imports the ones you pick into a project folder, and tracks what it imported so you can update, remove or re-sync later. Every stack operation runs the stack's own CLI with `--json`; the app contains no import logic.
+**Stack** (v0.4.1) is the desktop app and CLI by [escacs](https://escacs.net) for managing reusable agent skills, UI components, styles, templates, worker profiles, and presets across your projects.
 
-First-run flow:
+Built with Tauri 2, SolidJS, and Vite for **macOS** (Apple Silicon & Intel), **Windows**, and **Linux**.
 
-```text
-open -> choose who -> choose project -> browse + installed
-```
+## Highlights
 
-## Pages
+- **Calm 48px shell:** One header with a project/worktree scope switcher, `Project | Browse | Marketplaces | Repo`, borderless light & dark surfaces, and a command palette (`⌘K` / `Ctrl+K`).
+- **Project:** Folder overviews grouped by *Needs you* (`Update all`, `Restore files`) and kind, plus a unified-diff details pane (with side-by-side expand and per-file `Keep mine` / `Take upstream` / `Merge` choices), folder adoption, **Worktrees**, and **Threads**.
+- **Browse:** Folder cards by kind and **Presets**, fast search (`/`), multi-select batch imports, live doc/file previews, and an **Import plan** modal before anything touches disk.
+- **Marketplaces:** Browse external **Claude Skills** marketplaces and **shadcn/ui** registries — add items to a project or curate them into your stack repo.
+- **Repo:** Edit entry metadata with live autosave, inspect diffs, check your GitHub role and branch-protection workflow, and commit/push or open pull requests from **Changes**.
+- **Remote hosts & T3 Code:** Push entries over SSH to remote projects, list **T3 Connect** linked environments, and inject entries into T3 Code threads.
 
-- [[Install]] — AppImage, Flatpak draft, prerequisites, provisioning, uninstall
-- [[First Run]] — stack setup screen, who, project, switching later
-- [[Browse]] — the catalog: home, kinds, search, entry pages, import
-- [[Installed]] — row states, actions, presets, app updates
-- [[Keyboard Shortcuts]] — keys per screen
-- [[Settings and Storage]] — config.json, project files, caches, data sources
-- [[Updates and Releases]] — update channel and cutting a release
-- [[Troubleshooting]] — symptom table
-- [[Development]] — build, tests, bridge, mock preview, layout, icons
-- [[Portability]] — distro support and known limits
+## App Guide
 
-## CLI
+- [[Install]] — macOS (`.dmg`), Windows (`.exe`), Linux (`AppImage`, `.deb`, `.rpm`), and the `stack` CLI
+- [[First Run]] — Stack repository setup, worker selection, project picker, and Home
+- [[Project]] — Tracked imports, diffs, conflict choices, adopt, worktrees, and T3 threads
+- [[Browse]] — Folder cards, presets, search, batch import, and the Import plan
+- [[Marketplaces]] — Claude Skills marketplaces and shadcn/ui registries
+- [[Repo]] — Curating entries, GitHub roles, diffs, and creating pull requests
+- [[Remote Hosts and T3 Code]] — SSH remote projects, T3 Connect, and thread injection
+- [[Keyboard Shortcuts]] — Global, customizable, and Browse shortcuts
+- [[Settings and Storage]] — Settings tabs, `config.json`, `stack.toml`, and `.gitignore`
+- [[Updates and Releases]] — Signed in-app updates, nightly builds, and CLI updates
+- [[Portability]] — Plain Git model, `stack.toml`, AI coding harnesses, and OS support
+- [[Troubleshooting]] — Common issues and fixes
+- [[Development]] — Contributing, checks, architecture, and mock bridge
 
-The stack CLI lives in the private escacs/stack repo, and these pages document its behaviour: [[CLI Overview]], [[CLI Quick Tour]], [[CLI Discover]], [[CLI Importing]], [[CLI Presets]], [[CLI Remote Libraries]], [[CLI Recipes]].
+## CLI (`@escacs/stack-cli`)
 
-Repo docs this wiki condenses: https://github.com/escacs/stack-app/blob/main/docs/USAGE.md, https://github.com/escacs/stack-app/blob/main/docs/INSTALL.md, https://github.com/escacs/stack-app/blob/main/docs/UPDATES.md, https://github.com/escacs/stack-app/blob/main/docs/PORTABILITY.md.
+- [[CLI Overview]] — Installation, repo resolution, and architecture
+- [[CLI Quick Tour]] — Creating/connecting a stack repo, browsing, importing, and updating
+- [[CLI Importing]] — `init`, `import`, `status`, `update`, `remove`, `sync`, `restore`, `stack.toml`
+- [[CLI Presets]] — Named bundles of entries
+- [[CLI Output Modes]] — `--json` contract, `--color`, sanitization, and exit codes
+- [[CLI Environment and Flags]] — Global flags and environment variables
+- [[CLI Recipes]] — Team workflows, marketplaces, T3 Code, and CI scripting
 
-See also: [[Install]], [[First Run]], [[Browse]], [[Installed]].
+---
+
+Repo documentation: [README](https://github.com/escacs/stack-app/blob/main/README.md) · [INSTALL](https://github.com/escacs/stack-app/blob/main/docs/INSTALL.md) · [USAGE](https://github.com/escacs/stack-app/blob/main/docs/USAGE.md) · [UPDATES](https://github.com/escacs/stack-app/blob/main/docs/UPDATES.md) · [PORTABILITY](https://github.com/escacs/stack-app/blob/main/docs/PORTABILITY.md)
